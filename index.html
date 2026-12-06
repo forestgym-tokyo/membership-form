@@ -155,6 +155,10 @@ h1{font-size:29px;margin:0 0 8px}.lead{color:#d5ddd9;margin:0 0 22px;font-size:1
   cursor:pointer
 }
 
+.btn:disabled{
+  opacity:.7;
+  cursor:wait;
+}
 .btn.secondary{
   background:#26312d;
   color:#fff
@@ -628,7 +632,7 @@ h1{font-size:29px;margin:0 0 8px}.lead{color:#d5ddd9;margin:0 0 22px;font-size:1
   <div class="bottom-price">
     <div id="bottomLabel">初回お支払い予定（税込）</div>
 
-<div class="paymentNotice" id="paymentNotice">
+<div class="paymentNotice" id="paymentNotice" role="status">
   会員登録を確定して決済情報入力へ進みます
 </div>
 
@@ -838,6 +842,7 @@ function recalc(){
 }
 
 function showStep(step){
+  if(document.getElementById("mainButton").disabled) return;
   state.step = step;
 
   document.getElementById("step1").classList.toggle("hidden", step !== 1);
@@ -846,7 +851,7 @@ function showStep(step){
   document.getElementById("step1tab").classList.toggle("active", step === 1);
   document.getElementById("step2tab").classList.toggle("active", step === 2);
 
-  document.getElementById("mainButton").textContent = "次へ ＞";
+  document.getElementById("mainButton").textContent = step === 1 ? "次へ ＞" : "決済入力へ進む ＞";
 
   document.getElementById("bottomLabel").textContent = "初回お支払い予定（税込）";
 
@@ -951,8 +956,8 @@ if(!postal){
   return true;
 }
 async function goPayment(){
-
-  if(!validateMemberInfo()){
+  const button = document.getElementById("mainButton");
+  if(button.disabled || !validateMemberInfo()){
     return;
   }
 
@@ -998,14 +1003,27 @@ campaign:state.campaign ? "利用する" : "利用しない",
   };
 
 
-   await fetch(
-  "https://script.google.com/macros/s/AKfycbynTLgYkJCjz2cyE9wgNhRF5yyBlccfsGt-3lFm6sHgrrSiASeZeEzoZzSzkYA3u8mzoA/exec",
-  {
-    method:"POST",
-    mode:"no-cors",
-    body:JSON.stringify(payload)
+  const notice = document.getElementById("paymentNotice");
+  const originalTitle = document.title;
+  const originalLabel = button.textContent;
+  button.disabled = true;
+  button.textContent = "会員登録中…";
+  document.title = "会員登録中…";
+  notice.textContent = "会員情報を登録しています。このままお待ちください。登録後、お支払い情報の入力画面に自動で移動します。";
+
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycbynTLgYkJCjz2cyE9wgNhRF5yyBlccfsGt-3lFm6sHgrrSiASeZeEzoZzSzkYA3u8mzoA/exec", {
+      method: "POST",
+      mode: "no-cors",
+      body: JSON.stringify(payload)
+    });
+  } catch (error) {
+    document.title = originalTitle;
+    button.textContent = originalLabel;
+    button.disabled = false;
+    notice.textContent = "通信エラーのため決済画面に進めませんでした。通信状況をご確認ください。";
+    return;
   }
-);
 
 const redirectToPayment = (() => {
   let done = false;
