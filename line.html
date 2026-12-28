@@ -274,6 +274,12 @@ h1{font-size:29px;margin:0 0 8px}.lead{color:#d5ddd9;margin:0 0 22px;font-size:1
     <h1>会員登録フォーム</h1>
     <p class="lead">キャンペーン利用・会員種別・利用開始日・特典を選択すると、料金がリアルタイムで更新されます。</p>
 
+    <details style="font-size:13px;line-height:1.65;color:#42574e;margin:8px 0 14px">
+      <summary style="cursor:pointer;text-decoration:underline">アクセス情報の取り扱いについて</summary>
+      <p>当社は、入会手続きの利用状況を把握し、フォームを改善するため、このブラウザに閲覧回数・日時と手続き中の一時的な識別記号を保存します。画面を開くと、閲覧経路・回数・日時、入力開始や操作の有無、決済画面への移行を自動で記録し、担当者に通知します。</p>
+      <p>入力途中の内容はこの計測に使用しません。お申し込み後は、受付記録と入会手続き完了メールの送信記録を照合し、所要時間を集計します。</p>
+    </details>
+
     <div class="campaign-head">
       <strong>期間限定キャンペーン実施中</strong>
       <p id="campaignHeadText"></p>
@@ -999,7 +1005,7 @@ campaign:state.campaign ? "利用する" : "利用しない",
     startDate:state.startDate,
     benefit:state.benefit==="free2" ? "2か月目会費無料" : "無料パーソナル60分",
     firstTotal:yen(state.firstTotal),
-    paymentUrl:paymentUrl
+    paymentUrl:window.tfgJoinRef?.() ? paymentUrl + "#tfg_attribution=" + encodeURIComponent(JSON.stringify({joinReceipt:window.tfgJoinRef()})) : paymentUrl
   };
 
 
@@ -1025,6 +1031,7 @@ campaign:state.campaign ? "利用する" : "利用しない",
     return;
   }
 
+window.dispatchEvent(new Event("tfg-join-handoff"));
 window.location.href=paymentUrl;
 
 }
@@ -1188,28 +1195,6 @@ document.getElementById("rulesBox").addEventListener("scroll",e=>{
 });
 </script>
 
-<script>
-(() => {
-  let sent = false;
-  function notify() {
-    if (sent || document.visibilityState !== "visible" || document.prerendering) return;
-    sent = true;
-    const viewId = Array.from(crypto.getRandomValues(new Uint8Array(16)),
-      n => n.toString(16).padStart(2,"0")).join("");
-    fetch("https://script.google.com/macros/s/AKfycbyvpQRxRpMRfpaQHtBar77dViCqPl-hdFW-2yMdozhN8RHtwcrFiNEM9cvEbny4x9q0/exec", {
-      method: "POST", mode: "no-cors", credentials: "omit", keepalive: true,
-      referrerPolicy: "no-referrer",
-      body: JSON.stringify({action:"webJoinView",channel:"LINE",viewId})
-    }).catch(() => {});
-  }
-  document.addEventListener("visibilitychange", notify);
-  document.addEventListener("prerenderingchange", notify);
-  window.addEventListener("pageshow", e => {
-    if (e.persisted) sent = false;
-    notify();
-  });
-  notify();
-})();
-</script>
+<script src="./join-progress.js?v=20261229a" data-channel="LINE"></script>
 </body>
 </html>
