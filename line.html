@@ -274,14 +274,6 @@ h1{font-size:29px;margin:0 0 8px}.lead{color:#d5ddd9;margin:0 0 22px;font-size:1
     <h1>会員登録フォーム</h1>
     <p class="lead">キャンペーン利用・会員種別・利用開始日・特典を選択すると、料金がリアルタイムで更新されます。</p>
 
-    <details style="font-size:13px;line-height:1.65;color:#42574e;margin:8px 0 14px">
-      <summary style="cursor:pointer;text-decoration:underline">アクセス情報の取り扱いについて</summary>
-      <p>当社は、入会手続きの利用状況を把握し、フォームを改善するため、このブラウザに閲覧回数・日時と手続き中の一時的な識別記号を保存します。画面を開くと、閲覧経路・回数・日時、入力開始や操作の有無、決済画面への移行を自動で記録し、担当者に通知します。</p>
-      <p>地域別・端末別の利用状況を分析するため、画面表示時にIPアドレス・推定地域・回線事業者・端末の種類・ブラウザを取得し、管理担当者へメールで通知します。GPSは使用しません。</p>
-      <p>地域と回線事業者の推定には<a href="https://freeipapi.com/privacy" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">FreeIPAPI（プライバシーポリシー）</a>を利用します。ブラウザから同サービスへ直接接続する際にIPアドレスやブラウザ情報等が送信されます。申込内容や受付記号は送信しません。</p>
-      <p>入力途中の内容はこの計測に使用しません。お申し込み後は、受付記録と入会手続き完了メールの送信記録を照合し、所要時間を集計します。</p>
-    </details>
-
     <div class="campaign-head">
       <strong>期間限定キャンペーン実施中</strong>
       <p id="campaignHeadText"></p>
@@ -670,6 +662,17 @@ h1{font-size:29px;margin:0 0 8px}.lead{color:#d5ddd9;margin:0 0 22px;font-size:1
       </label>
 
       <div class="terms">※ 会則を最後までスクロールすると、同意チェックが可能になります。</div>
+      <div class="terms" id="accessNotice">
+        <b style="color:var(--text)">アクセス情報の取り扱いについて</b>
+        <p style="margin:6px 0">画面の閲覧や入力開始を計測する際、フォームに入力した氏名・住所・電話番号・メールアドレスなどの個人情報は取得しません。</p>
+        <p style="margin:6px 0">1ページ目の表示時から、IPアドレスや推定地域、端末情報などを自動で取得します。GPSは使用しません。</p>
+        <details>
+          <summary style="cursor:pointer;color:var(--green);text-decoration:underline">取得項目・利用目的・外部送信の詳細</summary>
+          <p>当社はフォームの改善と利用状況の分析のため、閲覧経路・回数・日時、入力開始や操作の有無、決済画面への移行、IPアドレス、推定地域、回線事業者、端末の種類、ブラウザを記録し、管理担当者にメールで通知します。閲覧回数・日時と手続き中の一時的な識別記号はブラウザにも保存します。</p>
+          <p>地域と回線事業者の推定には<a href="https://freeipapi.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--green);text-decoration:underline">FreeIPAPI（プライバシーポリシー）</a>を利用します。ブラウザから同サービスへIPアドレスやブラウザ情報等が送信されます。申込内容や受付記号は送信しません。</p>
+          <p>お申し込み後は、所要時間を確認するため、受付記号・会員番号・メールアドレスを使って、アクセス記録、申込受付記録、入会手続き完了メールの送信記録を照合します。</p>
+        </details>
+      </div>
     </section>
   </section>
 
