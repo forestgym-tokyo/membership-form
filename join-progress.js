@@ -23,30 +23,8 @@
   }
   let resolveView;
   function lookup(v) {
-    let done = false;
-    const finish = reason => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
-      if (view !== v) return;
-      resolveView = null;
-      v.lookup = reason;
-      send("view");
-    };
-    const timer = setTimeout(()=>finish("timeout"),3000);
-    resolveView = () => finish("early");
-    // Only the caller's network is looked up. No URL parameters, form data or IDs.
-    try {
-      fetch("https://free.freeipapi.com/api/v1/json", {
-        credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store",redirect:"error"
-      }).then(r=>r.ok ? r.json() : null).then(d=>{
-        if (done) return;
-        if (!d || !d.ipAddress) return finish("empty");
-        v.network = {ip:d.ipAddress,region:d.regionName,city:d.cityName,country:d.countryCode,
-          isp:d.asnOrganization,asn:String(d.asn || "")};
-        finish("ok");
-      }).catch(()=>finish("error"));
-    } catch (_) { finish("error"); }
+    v.lookup = "empty";
+    send("view");
   }
   function send(stage) {
     if (!view || finished) return;
